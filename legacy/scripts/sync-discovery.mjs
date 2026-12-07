@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {agencyId, syncHtml} from './sync-business-data.mjs';
-const root=fileURLToPath(new URL('../',import.meta.url));
+const root=fileURLToPath(new URL('../../',import.meta.url));
 const base='https://motivetoday.com/';
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 const data=JSON.parse(read('data/site-footer.json'));

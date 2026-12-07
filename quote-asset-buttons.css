@@ -1,0 +1,42 @@
+/* Single source for every content CTA. Intentionally excludes navigation. */
+body.quote-assets-page main a.btn.btn-find-agent[data-quote-choice-opener] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 280px;
+  flex: 0 0 auto;
+  max-width: 100%;
+  min-width: 0;
+  height: 48px;
+  min-height: 48px;
+  margin: 0;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #0b6fb8 0%, #003b71 52%, #00284f 100%);
+  color: #fff;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: none !important;
+  filter: none;
+  transition: background .2s, transform .2s;
+}
+body.quote-assets-page main a.btn.btn-find-agent[data-quote-choice-opener]:is(:hover, :focus-visible, :active) {
+  background: linear-gradient(145deg, #af2f11 0%, #a52e16 52%, #781f0a 100%);
+  color: #fff;
+  filter: none;
+}
+body.quote-assets-page main a.btn.btn-find-agent[data-quote-choice-opener]:hover { transform: translateY(-1px); }
+body.quote-assets-page main a.btn.btn-find-agent[data-quote-choice-opener]:active { transform: none; }
+body.quote-assets-page main a.btn.btn-find-agent[data-quote-choice-opener]:focus-visible { outline: 3px solid #003366; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  body.quote-assets-page main a.btn.btn-find-agent[data-quote-choice-opener] { transition: none; transform: none; }
+}

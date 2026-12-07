@@ -3,11 +3,11 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-const root=fileURLToPath(new URL('../',import.meta.url));
+const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 const data=JSON.parse(read('data/site-footer.json'));
 const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-const agencyId='https://motivetoday.com/#agency';
+const agencyId='https://motivetoday.com/#organization';
 
 test('legacy auto URLs redirect directly and the empty test page returns an error',()=>{
  const rules=read('.htaccess');
@@ -50,9 +50,10 @@ test('each document defines shared entities once and resolves Motive references 
   if(nodes.some(n=>n['@id']===agencyId))assert.equal(agency.length,1,file+' unresolved agency');
   assert.ok(!nodes.some(n=>n['@type']==='Organization'&&/motive/i.test(n.name||'')),file+' duplicate unnamed organization');
   if(agency.length){
-   assert.equal(agency[0].name,data.company,file);
-   assert.equal(agency[0].telephone,data.phoneHref.slice(4),file);
-   assert.deepEqual(agency[0].areaServed,data.states,file);
+   assert.equal(agency[0].name,'Motive Insurance',file);
+   assert.equal(agency[0].legalName,'Motive Insurance Solutions, LLC',file);
+   assert.equal(agency[0].telephone,'+1-888-943-0888',file);
+   assert.deepEqual(agency[0].areaServed,data.states.map(name=>({'@type':'State',name})),file);
    assert.equal(agency[0].location.length,data.locations.length,file);
    data.locations.forEach((location,i)=>{
     assert.equal(agency[0].location[i]['@id'],'https://motivetoday.com/#location-'+location.id,file);

@@ -1,6 +1,6 @@
 #Requires -Version 5.1
 [CmdletBinding()]
-param([string]$JsonPath = (Join-Path $PSScriptRoot 'data\site-rating.json'))
+param([string]$JsonPath = (Join-Path (Split-Path $PSScriptRoot -Parent) 'data\site-rating.json'))
 $ErrorActionPreference = 'Stop'
 $uploaderRoot = Join-Path $env:LOCALAPPDATA 'MotiveRating\Uploader'
 $rclone = Join-Path $uploaderRoot 'rclone-v1.75.2-windows-amd64\rclone.exe'

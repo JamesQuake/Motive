@@ -2,11 +2,10 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { chromium } from 'playwright';
 
-const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const listingUrl = 'https://www.google.com/maps/search/Motive+Insurance+Solutions+Matteson/?hl=en';
-const extractorPath = resolve(repositoryRoot, 'google-rating-extract.js');
+const extractorPath = resolve(repositoryRoot, 'legacy', 'google-rating-extract.js');
 const outputPath = resolve(repositoryRoot, 'data', 'site-rating.json');
 const extractionTimeoutMs = 120_000;
 
@@ -53,6 +52,7 @@ export async function saveRatingData(destination, value, updatedAt = new Date())
 }
 
 async function collectRating() {
+  const { chromium } = await import('playwright');
   const browser = await chromium.launch({ headless: process.env.MOTIVE_HEADFUL !== '1' });
   try {
     const page = await browser.newPage({ locale: 'en-US' });

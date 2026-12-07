@@ -2,19 +2,6 @@
 (() => {
   const page = document.querySelector('.mc-page');
   if (!page) return;
-  // Measure the actual menu instead of assuming the same header height on every phone.
-  const headerParts = document.querySelectorAll('.top-tabs-bar, .glass-nav');
-  const updateHeroHeaderHeight = () => {
-    const height = Array.from(headerParts).reduce((total, element) =>
-      total + element.getBoundingClientRect().height, 0);
-    page.style.setProperty('--mc-header-height', `${height}px`);
-  };
-  updateHeroHeaderHeight();
-  if ('ResizeObserver' in window) {
-    const headerObserver = new ResizeObserver(updateHeroHeaderHeight);
-    headerParts.forEach(element => headerObserver.observe(element));
-  }
-  window.addEventListener('resize', updateHeroHeaderHeight, {passive: true});
   const track = (name, parameters = {}) => {
     if (typeof window.gtag === 'function') {
       window.gtag('event', name, {page_path: '/medical-courier-insurance.html', ...parameters});
@@ -26,7 +13,7 @@
     if (!link) return;
     if (link.getAttribute('href').startsWith('tel:')) track('medical_courier_phone_click');
     if (link.hasAttribute('data-mc-cta')) track('medical_courier_cta_click', {cta_location: link.dataset.mcCta});
-  });
+  }, { capture: true });
   const nextSteps = {
     building: ['Build your insurance brief.', 'Outline your delivery type, service area, vehicles and driver model. Ask prospective clients for their insurance requirements before committing to a route or vehicle.'],
     pursuing: ['Compare the contract with your coverage.', 'Bring the proposed agreement and insurance exhibit to Motive. Review required limits, excluded cargo, additional insured wording and any professional liability or cyber requirements before you sign.'],

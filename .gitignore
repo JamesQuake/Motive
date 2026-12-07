@@ -1,6 +1,10 @@
 # Local audit reports, screenshots, and one-off verification scripts
 /audit/
 /audit-*/
+/legacy/audit/
+/legacy/debug.log
+/legacy/upload-*.zip
+/legacy/upload-manifest*.txt
 
 # File-manager thumbnails and operating-system metadata
 /.tmb/

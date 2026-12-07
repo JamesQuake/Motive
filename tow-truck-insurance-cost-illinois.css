@@ -1,0 +1,200 @@
+.tow-guide { padding-top: 24px; padding-bottom: 12px; }
+.tow-guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #dbe3eb;
+  color: #526477;
+  font-size: .875rem;
+}
+.tow-guide-meta > :first-child { color: var(--mc-blue); font-weight: 700; }
+.tow-guide-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 20px 0 14px; }
+.tow-guide-heading h2 { margin: 0; color: var(--mc-navy); font-size: clamp(1.125rem, 2vw, 1.4rem); letter-spacing: -.025em; }
+.tow-guide-rail.is-looping { scroll-snap-type: none; overflow-anchor: none; }
+.tow-guide-rail::-webkit-scrollbar { height: 10px; }
+.tow-guide-rail::-webkit-scrollbar-track { background: #e7eff6; border-radius: 999px; }
+.tow-guide-rail::-webkit-scrollbar-thumb { background: #003366; border: 2px solid #e7eff6; border-radius: 999px; }
+.tow-guide-rail::-webkit-scrollbar-thumb:hover { background: #ff552e; }
+.tow-guide-rail {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 4px 4px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #003366 #e7eff6;
+}
+.tow-guide-rail li { flex: 0 0 auto; scroll-snap-align: start; }
+.tow-guide-rail a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid #d3dfe9;
+  border-radius: 999px;
+  background: #f2f6fa;
+  color: var(--mc-blue);
+  font-size: .9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .18s, border-color .18s, color .18s;
+}
+.tow-guide-rail a:hover { border-color: var(--mc-bright); background: #e5eff8; }
+.tow-guide-rail a[aria-current="location"] { background: var(--mc-blue); border-color: var(--mc-blue); color: #fff; }
+.tow-guide :is(a, button, ul):focus-visible { outline: 3px solid var(--mc-bright); outline-offset: 3px; }
+@media (max-width: 575.98px) {
+  .tow-guide-meta { flex-direction: column; font-size: .8125rem; }
+  .tow-guide-heading { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .tow-guide-rail a { transition: none; } }
+
+.tow-cost-page :is(#insurance-cost, #coverage, #prepare) {
+  background: var(--soft-blue);
+}
+
+.tow-cost-page :is(#compare-quotes, #quote-checklist) {
+  background: var(--soft-orange);
+}
+
+.tow-cost-panels {
+  display: grid;
+  gap: 10px;
+  padding-block: 16px 28px;
+}
+
+.tow-cost-panel {
+  scroll-margin-top: 110px;
+  border: 1px solid var(--quote-rule);
+  border-radius: 12px;
+  background: var(--mc-surface);
+}
+
+.tow-cost-panel > summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  color: var(--mc-blue);
+}
+
+.tow-cost-panel > summary::marker { color: var(--mc-bright); }
+.tow-cost-panel > summary > h2 {
+  display: inline;
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.35;
+}
+
+.tow-cost-panel-body { padding: 16px; border-top: 1px solid var(--quote-rule); }
+.tow-cost-panel-body > :last-child { margin-bottom: 0; }
+.tow-cost-panel-body .tow-cost-photo { max-width: 360px; }
+
+.tow-cost-page #cost-factors .quote-prep-step {
+  padding: 12px;
+  margin-block: 8px;
+  border: 1px solid var(--quote-rule);
+  border-inline-start: 4px solid var(--mc-blue);
+  border-radius: 12px;
+  background: var(--mc-surface);
+}
+
+.tow-cost-page #cost-factors .quote-prep-step p { margin-bottom: .5rem; }
+.tow-cost-page #cost-factors .quote-prep-step p:last-child { margin-bottom: 0; }
+
+.tow-cost-page #cost-factors .quote-prep-step:nth-of-type(3n + 2) {
+  border-inline-start-color: var(--mc-bright);
+}
+
+.tow-cost-page #cost-factors .quote-prep-step:nth-of-type(3n) {
+  border-inline-start-color: var(--mc-orange);
+}
+
+.tow-cost-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+
+
+.tow-insights-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(180px, 68vw, 244px);
+  gap: 16px;
+  overflow-x: auto;
+  padding: 8px 6px 16px;
+  scroll-padding-inline: 6px;
+  scroll-snap-type: x proximity;
+}
+
+.tow-insights-rail .insight-card {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  scroll-snap-align: start;
+}
+
+.tow-insights-rail .insight-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.tow-insights-rail .insight-card strong {
+  display: block;
+  padding: 12px 14px 16px;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.tow-insights-toggle[hidden] { display: none; }
+
+@media (min-width: 768px) {
+  .tow-insights-rail {
+    scrollbar-width: thin;
+    scrollbar-color: var(--mc-blue) var(--soft-blue);
+  }
+
+  @supports not (scrollbar-color: auto) {
+    .tow-insights-rail::-webkit-scrollbar { height: 10px; }
+    .tow-insights-rail::-webkit-scrollbar-track {
+      background: var(--soft-blue);
+      border-radius: 999px;
+    }
+    .tow-insights-rail::-webkit-scrollbar-thumb {
+      background: var(--mc-blue);
+      border: 2px solid var(--soft-blue);
+      border-radius: 999px;
+    }
+  }
+}
+
+.tow-cost-page #insurance-review { padding-block: clamp(28px, 5vw, 44px); }
+.tow-cost-page #insurance-review h2 { margin-bottom: 14px; }
+.tow-cost-page #insurance-review p { margin: 0 0 10px; line-height: 1.55; }
+.tow-cost-page #insurance-review .quote-actions { margin: 18px 0 0; }
+.tow-cost-page #insurance-review .quote-note {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--quote-rule);
+}
+
+@media (max-width: 767.98px) {
+  .tow-insights-rail {
+    grid-auto-columns: min(82%, 300px);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .tow-insights-rail::-webkit-scrollbar { display: none; }
+}

@@ -1,4 +1,4 @@
-﻿# Motive
+# Motive
 
 ## Contact details
 
@@ -8,16 +8,23 @@ JSON-LD at build time. Wood Dale uses suite 208. Location `id` values are stable
 identifiers: keep them when an office address changes. Do not edit generated
 business details independently in HTML.
 
+The structured-data-only business identity and offer catalog are maintained in
+`legacy/scripts/sync-business-data.mjs`. They use `https://motivetoday.com/#organization`,
+the public brand Motive Insurance, legal name Motive Insurance Solutions, LLC,
+primary telephone +1-888-943-0888, and primary street 4801 Southwick Dr #270.
+These explicit schema overrides do not change the visible footer configuration.
+Catalog offers reference stable Service IDs defined on their existing pages.
+
 After changing the JSON or published content, run:
 
 ```sh
-node scripts/sync-business-data.mjs
-node scripts/sync-discovery.mjs
-node scripts/sync-testimonials.mjs
-node scripts/sync-business-data.mjs --check
-node scripts/sync-discovery.mjs --check
-node scripts/sync-testimonials.mjs --check
-node --test tests/business-data.test.mjs tests/discovery.test.mjs
+node legacy/scripts/sync-business-data.mjs
+node legacy/scripts/sync-discovery.mjs
+node legacy/scripts/sync-testimonials.mjs
+node legacy/scripts/sync-business-data.mjs --check
+node legacy/scripts/sync-discovery.mjs --check
+node legacy/scripts/sync-testimonials.mjs --check
+node --test legacy/tests/business-data.test.mjs legacy/tests/discovery.test.mjs
 ```
 
 The existing `sitemap.xml` is the explicit published-page manifest. Add only
@@ -39,7 +46,7 @@ through an HTTP server, not by double-clicking HTML files.
 
 ## Testimonials
 
-`data/testimonials.json` contains the owner's supplied Google Business Profile
+`legacy/data/testimonials.json` contains the owner's supplied Google Business Profile
 review snapshot, not a live Google API feed. Preserve names, original comments,
 ratings, relative date labels and the capture date. Do not complete truncated
 reviews or invent photos, profile links, or exact publication dates. Current
@@ -47,7 +54,7 @@ cards use the original avatars and contributor profile links from the owner's
 Google Doc, cross-checked with the supplied PDF. Local avatar files live in
 `images/reviewers/`; initials are the fallback if an image fails to load.
 
-Run `node scripts/sync-testimonials.mjs` after changing those records. It builds
+Run `node legacy/scripts/sync-testimonials.mjs` after changing those records. It builds
 12 crawlable HTML cards and uses the existing business-data generator for the
 Matteson address. Never hand-edit generated review cards or address values.
 The carousel only enhances this static content; no API key or browser-side
@@ -129,7 +136,7 @@ then return to the
 Motive Insurance Solutions Maps listing in the same tab:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scrape-google-reviews.ps1 -SetupBrowser
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\legacy\scrape-google-reviews.ps1 -SetupBrowser
 ```
 
 Setup waits up to ten minutes for a valid business rating and review count. It
@@ -137,7 +144,7 @@ saves only a verified result and closes the browser. After using setup,
 verify a separate unattended run:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scrape-google-reviews.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\legacy\scrape-google-reviews.ps1
 ```
 
 Daily runs use the same dedicated profile in a hidden ordinary browser. If Google expires
@@ -155,7 +162,7 @@ leave the previous data untouched; they never advance its timestamp.
 Read without saving:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scrape-google-reviews.ps1 -DryRun
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\legacy\scrape-google-reviews.ps1 -DryRun
 ```
 
 Check the task:
@@ -173,8 +180,8 @@ profile. The maintenance scripts are blocked by `.htaccess`.
 To set a Google Drive destination, use its actual synced local path:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scrape-google-reviews.ps1 -OutputJson "<synced-folder>\site-rating.json"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scrape-google-reviews.ps1 -InstallDailyTask -OutputJson "<synced-folder>\site-rating.json"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\legacy\scrape-google-reviews.ps1 -OutputJson "<synced-folder>\site-rating.json"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\legacy\scrape-google-reviews.ps1 -InstallDailyTask -OutputJson "<synced-folder>\site-rating.json"
 ```
 
 Verify the first command succeeds before installing the task. The installation

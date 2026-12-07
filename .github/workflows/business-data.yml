@@ -10,8 +10,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/sync-business-data.mjs --check
-      - run: node scripts/sync-discovery.mjs --check
-      - run: node scripts/sync-testimonials.mjs --check
-      - run: node --test tests/business-data.test.mjs
-      - run: node --test tests/discovery.test.mjs
+      - run: node legacy/scripts/sync-business-data.mjs --check
+      - run: node legacy/scripts/sync-discovery.mjs --check
+      - run: node legacy/scripts/sync-testimonials.mjs --check
+      - run: node legacy/scripts/check-site.mjs
+      - run: node --test legacy/tests/business-data.test.mjs
+      - run: node --test legacy/tests/discovery.test.mjs

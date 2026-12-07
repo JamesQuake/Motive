@@ -1,0 +1,39 @@
+Motive website — upload instructions
+
+Active website source stays in the Motive-GitHub root.
+legacy contains archived pages, unused images, documentation, source data used
+only by generators, maintenance scripts, tests, and audit evidence.
+.git, .github, and .gitignore must remain at the repository root for Git and CI.
+Never upload legacy or any Git metadata/configuration to the website.
+
+From the repository root, run:
+  node legacy/scripts/sync-business-data.mjs --check
+  node legacy/scripts/sync-discovery.mjs --check
+  node legacy/scripts/sync-testimonials.mjs --check
+  node legacy/scripts/check-site.mjs
+  node --test legacy/tests/business-data.test.mjs legacy/tests/discovery.test.mjs legacy/tests/google-rating.test.mjs
+  powershell -File legacy/scripts/build-upload.ps1
+
+The upload ZIP is created inside legacy. Upload/extract its CONTENTS into the
+existing cPanel document root, usually public_html. Do not create a site folder
+on the server. Include the hidden .htaccess file. Back up the current server
+files before replacement. The archive intentionally excludes old ACME challenge
+files; preserve the hosting provider's existing .well-known/SSL configuration.
+
+Keep permanent redirects: old addresses continue forwarding even though the
+old HTML copies have been archived. /index.html permanently redirects to /;
+the rule checks the original request to avoid a DirectoryIndex redirect loop.
+The archive does not delete stale files already on the server. Review existing
+legacy/scripts/tests/audit folders before any separate server cleanup; the new
+.htaccess blocks access to these folders if they remain.
+
+Tracking: GTM-52XT97BP replaces GTM-N4GB843Q. Direct GA4 G-RQHVL2DRZE,
+existing analytics-events.js tracking and Microsoft Clarity are preserved.
+The existing standard GTM bootstrap is used, including its dataLayer startup
+event and matching noscript fallback. Do not install a second GA4 page-view
+tag for G-RQHVL2DRZE inside the container while direct GA4 remains installed.
+
+Cloud workflow paths were updated for legacy/scripts and legacy/tests.
+The public rating JSON remains at data/site-rating.json, preserving its existing
+GitHub raw URL. Optional Windows scraper commands now use legacy/.
+No production upload, Git commit, or push was performed by this cleanup.

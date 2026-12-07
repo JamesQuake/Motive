@@ -1,0 +1,32 @@
+.motive-insights { padding-block: 40px; min-width: 0; }
+.motive-insights h2 { margin: 0 0 24px; color: #003366; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 750; letter-spacing: -.025em; }
+.motive-insights-rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  overflow-anchor: none;
+  padding: 6px 4px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: #003366 #e7eff6;
+}
+.motive-insights-rail::-webkit-scrollbar { height: 10px; }
+.motive-insights-rail::-webkit-scrollbar-track { background: #e7eff6; border-radius: 999px; }
+.motive-insights-rail::-webkit-scrollbar-thumb { background: #003366; border: 2px solid #e7eff6; border-radius: 999px; }
+.motive-insights-rail::-webkit-scrollbar-thumb:hover { background: #ff552e; }
+.motive-insights-rail .motive-insight-card {
+  display: block;
+  flex: 0 0 clamp(220px, 68vw, 260px);
+  overflow: hidden;
+  border: 1px solid #dbe3eb;
+  border-radius: 14px;
+  background: #fff;
+  color: #003366;
+  text-decoration: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.motive-insight-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.motive-insight-card strong { display: block; padding: 16px; font-size: 1rem; line-height: 1.4; }
+.motive-insights-rail .motive-insight-card:hover { color: #003366; border-color: #ff552e; box-shadow: 0 4px 12px #00336614; }
+.motive-insights :focus-visible { outline: 3px solid #0077c8; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .motive-insight-card { transition: none !important; } }

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import {syncHtml} from './sync-business-data.mjs';
-const root=new URL('../',import.meta.url),file=new URL('testimonials.html',root);
-const data=JSON.parse(fs.readFileSync(new URL('data/testimonials.json',root),'utf8'));
+const root=new URL('../../',import.meta.url),file=new URL('testimonials.html',root);
+const data=JSON.parse(fs.readFileSync(new URL('../data/testimonials.json',import.meta.url),'utf8'));
 if(!/^\d{4}-\d{2}-\d{2}$/.test(data.capturedOn)||!Number.isFinite(Date.parse(data.capturedOn)))throw Error('Invalid review snapshot date');
 const capturedDate=new Date(data.capturedOn+'T00:00:00Z');
 const capturedShort=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(capturedDate);

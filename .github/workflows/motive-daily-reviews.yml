@@ -40,10 +40,10 @@ jobs:
         run: sudo apt-get update && sudo apt-get install --yes xvfb
 
       - name: Test rating validation and failure safety
-        run: node --test tests/google-rating.test.mjs
+        run: node --test legacy/tests/google-rating.test.mjs
 
       - name: Collect and validate the public Google listing
-        run: xvfb-run --auto-servernum node scripts/update-google-rating.mjs
+        run: xvfb-run --auto-servernum node legacy/scripts/update-google-rating.mjs
         env:
           MOTIVE_HEADFUL: "1"
 

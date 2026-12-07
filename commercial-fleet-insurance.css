@@ -22,8 +22,8 @@
 .fleet-page .fleet-faq-heading { max-width: none; text-align: center; margin-bottom: 32px; }
 .fleet-page .fleet-faq-heading h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--motive-blue); }
 .fleet-page .fleet-faq-heading h2 span { color: var(--motive-orange); }
-.fleet-final { background: var(--motive-blue); color: white; }
-.fleet-page .fleet-final h2, .fleet-page .fleet-final .quote-call { color: white; }
+.fleet-final { background: var(--mc-surface); color: var(--mc-navy); }
+.fleet-page .fleet-final .btn-find-agent { color: #fff; }
 .fleet-small { font-size: .85rem; margin-top: 24px; }
 @media (max-width: 991.98px) {
   .fleet-page .quote-hero { min-height: 0; }

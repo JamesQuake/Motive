@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param([switch]$DryRun, [switch]$InstallDailyTask, [string]$BrowserPath, [switch]$SetupBrowser, [string]$OutputJson, [switch]$UploadToDrive)
 $ErrorActionPreference = 'Stop'
-$siteRoot = $PSScriptRoot
+$siteRoot = Split-Path $PSScriptRoot -Parent
 $dataPath = Join-Path $siteRoot 'data\site-rating.json'
 $listingUrl = 'https://www.google.com/maps/search/Motive+Insurance+Solutions+Matteson/?hl=en'
 
@@ -127,7 +127,7 @@ try {
     finally { $connectionTimeout.Dispose() }
     $navigation = Send-BrowserCommand 'Page.navigate' @{ url = $listingUrl }
     if ($navigation.errorText) { throw "Google navigation failed: $($navigation.errorText)" }
-    $extractor = [IO.File]::ReadAllText((Join-Path $siteRoot 'google-rating-extract.js'))
+    $extractor = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'google-rating-extract.js'))
     $expression = $extractor + "`nreadMotiveGoogleRating();"
     $loadTimer = [Diagnostics.Stopwatch]::StartNew()
     $values = $null
@@ -159,7 +159,7 @@ try {
         Write-Output ("Saved {0:F1} from {1} Google reviews at {2} to {3}" -f $saved.rating, $saved.reviewCount, $saved.lastUpdated, $dataPath)
     }
     if ($UploadToDrive -and -not $DryRun) {
-        & (Join-Path $PSHOME 'powershell.exe') -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $siteRoot 'upload-google-rating.ps1') -JsonPath $dataPath
+        & (Join-Path $PSHOME 'powershell.exe') -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'upload-google-rating.ps1') -JsonPath $dataPath
         if ($LASTEXITCODE -ne 0) { throw 'Fresh local JSON was saved, but Google Drive upload did not complete.' }
     }
 } catch {

@@ -2,6 +2,8 @@
 'use strict';
 document.addEventListener('DOMContentLoaded', () => {
   initializeSharedFooter();
+  initializeTelephoneCtas();
+  initializeFloatingTelephone();
   initializeLocalRating();
   initializeHeroVideoFallback();
   initializeQuoteFlow();
@@ -105,6 +107,20 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllMenus(); });
 });
 
+let businessDataRequest;
+function loadBusinessData() {
+  if (!businessDataRequest) {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 10000);
+    businessDataRequest = fetch('/data/site-footer.json', { cache: 'no-store', signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error('Business data unavailable');
+        return response.json();
+      }).finally(() => window.clearTimeout(timeout));
+  }
+  return businessDataRequest;
+}
+
 function initializeSharedFooter() {
   const footers = document.querySelectorAll('[data-site-footer]');
   if (!footers.length) return;
@@ -117,13 +133,7 @@ function initializeSharedFooter() {
     TikTok: ['bg-tiktok', 'fa-tiktok']
   };
   const text = value => typeof value === 'string' && value.trim().length > 0;
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 10000);
-  fetch('/data/site-footer.json', { cache: 'no-store', signal: controller.signal })
-    .then(response => {
-      if (!response.ok) throw new Error('Footer unavailable');
-      return response.json();
-    })
+  loadBusinessData()
     .then(data => {
       if (!data || !text(data.company) || !text(data.phone) ||
           typeof data.phoneHref !== 'string' || !/^tel:\+?[\d ()-]+$/.test(data.phoneHref) ||
@@ -166,8 +176,9 @@ function initializeSharedFooter() {
         const phoneLink = () => {
           const link = document.createElement('a');
           link.href = data.phoneHref;
-          link.className = 'text-white text-decoration-none';
-          link.textContent = data.phone;
+          link.className = 'text-white text-decoration-none telephone-footer';
+          link.innerHTML = telephoneIcon + '<span></span>';
+          link.lastElementChild.textContent = formatBusinessPhone(data.phone);
           return link;
         };
         const logo = document.createElement('img');
@@ -178,14 +189,18 @@ function initializeSharedFooter() {
         container.querySelector('[data-footer-location-column]').prepend(logo);
         const address = container.querySelector('[data-footer-addresses]');
         data.locations.forEach(location => {
+          const row = document.createElement('div');
+          row.className = 'footer-location-row';
+          const details = document.createElement('span');
+          const street = document.createElement('span');
+          street.textContent = location.street;
           const city = document.createElement('span');
-          city.className = 'ms-4';
           city.textContent = location.city;
-          address.append(icon('fa-solid fa-location-dot text-orange me-2'),
-            document.createTextNode(location.street), document.createElement('br'),
-            city, document.createElement('br'));
+          details.append(street, document.createElement('br'), city);
+          row.append(icon('fa-solid fa-location-dot text-orange'), details);
+          address.append(row);
         });
-        address.append(icon('fa-solid fa-phone text-orange me-2'), phoneLink());
+        address.append(phoneLink());
         const states = container.querySelector('[data-footer-states]');
         data.states.forEach(state => {
           const item = document.createElement('li');
@@ -210,7 +225,7 @@ function initializeSharedFooter() {
         privacy.textContent = 'PRIVACY POLICY';
         container.querySelector('[data-footer-copyright]').append(
           document.createTextNode(`© ${new Date().getFullYear()} ${data.company} | `),
-          phoneLink(), document.createTextNode(' | '), privacy);
+          privacy);
         footer.replaceChildren(container);
         footer.dataset.footerState = 'loaded';
       });
@@ -218,8 +233,7 @@ function initializeSharedFooter() {
     .catch(() => {
       // Keep the contact/privacy fallback; never substitute stale address details.
       footers.forEach(footer => { footer.dataset.footerState = 'unavailable'; });
-    })
-    .finally(() => window.clearTimeout(timeout));
+    });
 }
 
 function initializeHeroVideoFallback() {
@@ -233,16 +247,21 @@ function initializeHeroVideoFallback() {
     let state = 'LOADING';
     let subscribed = false;
     let previousSeconds = null;
-    let startupTimer;
 
     const setState = next => {
       if (state === next) return;
       state = next;
-      clearTimeout(startupTimer);
       wrapper.dataset.videoState = next;
       fallback.hidden = next !== 'FALLBACK';
-      fallback.setAttribute('aria-hidden', String(next !== 'FALLBACK'));
-      frame.setAttribute('aria-hidden', String(next !== 'PLAYING'));
+      frame.setAttribute('aria-hidden', String(next === 'FALLBACK'));
+    };
+    const interrupt = () => {
+      previousSeconds = null;
+      setState('FALLBACK');
+    };
+    const playbackActive = () => {
+      // Keep the last video frame visible through buffering and native loop boundaries.
+      setState('PLAYING');
     };
     const send = (method, value) => {
       const message = { method };
@@ -268,25 +287,20 @@ function initializeHeroVideoFallback() {
       if (message.event === 'ready' || message.method === 'ping') {
         subscribe();
       } else if (message.event === 'playing') {
-        setState('PLAYING');
+        playbackActive();
       } else if (message.event === 'timeupdate') {
         // Also detect playback that started before our event subscription.
-        if (state === 'PLAYING') return;
         const seconds = message.data?.seconds;
         if (!Number.isFinite(seconds) || seconds < 0) return;
-        if (previousSeconds !== null && seconds !== previousSeconds) setState('PLAYING');
+        if (previousSeconds !== null && seconds !== previousSeconds) playbackActive();
         previousSeconds = seconds;
       } else if (message.event === 'error') {
-        previousSeconds = null;
-        setState('FALLBACK');
+        interrupt();
       }
     });
 
     frame.addEventListener('load', () => send('ping'));
-    frame.addEventListener('error', () => setState('FALLBACK'));
-    // A single startup deadline covers blocked autoplay and an unreachable player.
-    // Keep listening in fallback so delayed playback recovers without a reload.
-    startupTimer = setTimeout(() => setState('FALLBACK'), 20000);
+    frame.addEventListener('error', interrupt);
     send('ping');
   });
 }
@@ -670,4 +684,158 @@ function initializeMegaMenuPreviews() {
       link.addEventListener('focus', setPreview);
     });
   });
+}
+
+// Telephone presentation is independent of quote flows and delegated analytics.
+const telephoneIcon = "<svg class=\"telephone-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.79a2 2 0 0 1-.45 2.11L8.09 9.89a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.89.34 1.83.58 2.79.7A2 2 0 0 1 22 16.92z\"/></svg>";
+function createTelephoneLink(className, label) {
+  const link = document.createElement('a');
+  link.href = 'tel:+18889430888';
+  link.className = className;
+  link.setAttribute('aria-label', 'Call Motive Insurance at (888) 943-0888');
+  link.innerHTML = telephoneIcon;
+  const text = document.createElement('span');
+  text.textContent = label;
+  link.append(text);
+  return link;
+}
+
+function initializeTelephoneCtas() {
+  // Target only agency numbers; carrier telephone links remain untouched.
+  const ownNumbers = new Set(["8889430888"]);
+  document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+    if (!ownNumbers.has(link.getAttribute('href').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''))) return;
+    link.href = 'tel:+18889430888';
+    link.setAttribute('aria-label', 'Call Motive Insurance at (888) 943-0888');
+    if (link.closest('footer, #site-footer')) {
+      if (link.previousElementSibling?.matches('.fa-phone')) link.previousElementSibling.remove();
+      link.classList.add('telephone-footer');
+      link.innerHTML = telephoneIcon + '<span>(888) 943-0888</span>';
+    } else if (link.closest('.utility-bar')) {
+      // The new header button replaces the previous utility-bar phone sentence.
+      const wrapper = link.closest('span');
+      (wrapper || link).remove();
+    } else if (link.matches('.btn, .quote-call, .mc-phone-link, .hh-link')) {
+      link.classList.add('btn', 'btn-orange', 'telephone-cta');
+      link.innerHTML = telephoneIcon + '<span>(888) 943-0888</span>';
+    } else {
+      link.innerHTML = link.innerHTML.replace(/(?:\(888\) |888[- ])(?:418[- ]1200|943[- ]0888)/g, '(888) 943-0888');
+    }
+  });
+  const menu = document.querySelector('.motive-main-menu');
+  if (menu && !menu.querySelector('.telephone-nav-item')) {
+    const item = document.createElement('li');
+    item.className = 'nav-item telephone-nav-item';
+    const link = createTelephoneLink('btn btn-orange telephone-cta', '');
+    link.lastElementChild.remove();
+    link.insertAdjacentHTML('beforeend', '<span class="telephone-desktop-label">(888) 943-0888</span><span class="telephone-mobile-label">CALL NOW</span>');
+    item.append(link);
+    menu.append(item);
+  }
+}
+
+function formatBusinessPhone(phone) {
+  const digits = String(phone).replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  return digits.length === 10 ? `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}` : String(phone);
+}
+
+function initializeFloatingTelephone() {
+  const mobile = window.matchMedia('(max-width: 991.98px)');
+  const hero = document.querySelector('.hero-section, .modern-hero, .category-hero, .quote-hero, .mc-hero, .hh-hero, .specialty-hero, .personal-hero-slider');
+  const rating = document.querySelector('.hero-section .rating');
+  const makeButton = () => {
+    const button = document.createElement('a');
+    button.className = 'btn btn-orange telephone-cta telephone-under-reviews';
+    button.innerHTML = telephoneIcon + '<span>CALL NOW</span>';
+    button.tabIndex = -1;
+    button.setAttribute('aria-disabled', 'true');
+    return button;
+  };
+  const original = rating ? makeButton() : document.querySelector('.hero-section a.telephone-cta, .modern-hero a.telephone-cta, .category-hero a.telephone-cta, .quote-hero a.telephone-cta, .mc-hero a.telephone-cta, .hh-hero a.telephone-cta, .specialty-hero a.telephone-cta');
+  if (rating) rating.after(original);
+  const floating = makeButton();
+  floating.classList.add('telephone-mobile-floating');
+  floating.setAttribute('aria-hidden', 'true');
+  const dock = document.createElement('div');
+  dock.className = 'telephone-dock';
+  dock.append(floating);
+  document.body.append(dock);
+  document.body.classList.add('has-mobile-telephone');
+  let ready = false;
+  let heroVisible = Boolean(hero);
+  let heroPassed = !hero;
+  let menuOpen = false;
+  const modals = new Set();
+  const viewport = window.visualViewport;
+  const editable = () => document.activeElement?.matches('input:not([type="button"]):not([type="submit"]), textarea, select, [contenteditable="true"]');
+  const update = () => {
+    const keyboard = editable() || (viewport && window.innerHeight - viewport.height > 150);
+    const blocked = menuOpen || modals.size > 0 || document.querySelector('.modal.show, dialog[open], .navbar-collapse.show, .navbar-collapse.collapsing') || keyboard;
+    const show = mobile.matches && ready && !blocked && !heroVisible && heroPassed;
+    dock.classList.toggle('is-visible', Boolean(show));
+    floating.classList.toggle('is-visible', Boolean(show));
+    floating.tabIndex = show ? 0 : -1;
+    floating.setAttribute('aria-hidden', String(!show));
+    // Suppress immediately for overlays; normal handoffs retain the fade.
+    floating.classList.toggle('is-handoff', Boolean(blocked));
+    dock.classList.toggle('is-handoff', Boolean(blocked));
+  };
+  const measure = () => {
+    const quote = document.getElementById('findAgentHeroBtn');
+    if (quote && mobile.matches) {
+      document.documentElement.style.setProperty('--mobile-call-width', `${quote.getBoundingClientRect().width}px`);
+    }
+    if (original && mobile.matches) {
+      const rect = original.getBoundingClientRect();
+      if (rect.width) floating.style.width = `${rect.width}px`;
+      if (rect.height) floating.style.height = `${rect.height}px`;
+    }
+    const height = floating.getBoundingClientRect().height || 48;
+    document.documentElement.style.setProperty('--telephone-reserve', `${Math.ceil(height) + 24}px`);
+    update();
+  };
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      const entry = entries[0];
+      heroVisible = entry.isIntersecting;
+      heroPassed = entry.boundingClientRect.bottom <= (entry.rootBounds?.top || 0);
+      update();
+    }, { threshold: 0 }).observe(hero);
+  }
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measure);
+    if (original) observer.observe(original);
+    const quote = document.getElementById('findAgentHeroBtn');
+    if (quote) observer.observe(quote);
+  }
+  const menu = document.getElementById('motiveNavbar');
+  menu?.addEventListener('show.bs.collapse', () => { menuOpen = true; update(); });
+  menu?.addEventListener('hidden.bs.collapse', () => { menuOpen = false; update(); });
+  document.addEventListener('show.bs.modal', event => { modals.add(event.target); update(); });
+  document.addEventListener('hidden.bs.modal', event => { modals.delete(event.target); update(); });
+  document.addEventListener('focusin', update);
+  document.addEventListener('focusout', () => requestAnimationFrame(update));
+  const overlays = new MutationObserver(update);
+  document.querySelectorAll('.modal, dialog, .navbar-collapse').forEach(element => {
+    overlays.observe(element, { attributes: true, attributeFilter: ['class', 'open'] });
+  });
+  viewport?.addEventListener('resize', update);
+  viewport?.addEventListener('scroll', update);
+  window.addEventListener('resize', measure);
+  mobile.addEventListener('change', measure);
+  loadBusinessData().then(data => {
+    if (typeof data.phoneHref !== 'string' || !/^tel:\+?[\d ()-]+$/.test(data.phoneHref) || !data.phone) return;
+    const digits = data.phoneHref.replace(/\D/g, '');
+    const phoneHref = `tel:+${digits.length === 10 ? '1' : ''}${digits}`;
+    [original, floating].filter(Boolean).forEach(button => {
+      button.href = phoneHref;
+      button.setAttribute('aria-label', `Call Motive Insurance at ${formatBusinessPhone(data.phone)}`);
+      button.removeAttribute('aria-disabled');
+    });
+    floating.lastElementChild.textContent = formatBusinessPhone(data.phone);
+    if (original) original.tabIndex = 0;
+    ready = true;
+    measure();
+  }).catch(() => { /* Keep existing native links usable if business data is unavailable. */ });
+  measure();
 }
