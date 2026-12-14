@@ -2,6 +2,7 @@
 /audit/
 /audit-*/
 /legacy/audit/
+/legacy/audit-expediting/
 /legacy/debug.log
 /legacy/upload-*.zip
 /legacy/upload-manifest*.txt
