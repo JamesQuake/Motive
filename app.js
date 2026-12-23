@@ -984,3 +984,79 @@ function initializeFloatingTelephone() {
   }).catch(() => { /* Keep existing native links usable if business data is unavailable. */ });
   measure();
 }
+
+// Keep commercial heroes within the first screen, including both header rows.
+(() => {
+  if (!document.querySelector('.commercial-page, .personal-page, .personal-product-page')) return;
+  const headers = [...document.querySelectorAll('body > .top-tabs-bar, body > .glass-nav')];
+  const measureHeader = () => {
+    const height = headers.reduce((total, header) => total + header.getBoundingClientRect().height, 0);
+    document.documentElement.style.setProperty('--commercial-header-height', `${height}px`);
+  };
+  measureHeader();
+  window.addEventListener('resize', measureHeader, { passive: true });
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measureHeader);
+    headers.forEach(header => observer.observe(header));
+  }
+})();
+
+// Center the subject, rather than the blank left side of personal hero photos.
+(() => {
+  const mobile = window.matchMedia('(max-width: 767.98px)');
+  const frames = [...document.querySelectorAll('.personal-product-page > .modern-hero, .personal-page .personal-hero-slide')];
+  const subjects = {
+    'CAR.png': [.75, .55],
+    'motorcycle.png': [.75, .5],
+    'personal_home2.jpg': [.73, .47],
+    'personal_bundle.jpg': [.73, .5],
+    'sr22.png': [.78, .48],
+    'condo.png': [.8, .48],
+    'rental.png': [.76, .55],
+    'automobile_hero.jpg': [.82, .53],
+    'renters_insurance2.png': [.5, .5]
+  };
+  frames.forEach(frame => {
+    const layer = frame.querySelector('.hero-bg-image, .category-hero-image');
+    const paragraph = frame.querySelector('.hero-copy-panel p, .category-hero-content p');
+    if (!layer || !paragraph) return;
+    const source = getComputedStyle(layer).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
+    if (!source) return;
+    const photo = new Image();
+    const update = () => {
+      if (!mobile.matches || !photo.naturalWidth) return;
+      const bounds = frame.getBoundingClientRect();
+      const paragraphHeight = Math.min(bounds.height, Math.max(1, paragraph.getBoundingClientRect().bottom - bounds.top));
+      const isPersonalSlide = frame.matches('.personal-page .personal-hero-slide');
+      // Tall phones must not zoom a landscape photo to fill their extra height.
+      // Leave shorter screens at their existing paragraph-based image height.
+      const height = isPersonalSlide ? Math.min(paragraphHeight, bounds.width * 1.25) : paragraphHeight;
+      if (isPersonalSlide && height < paragraphHeight) {
+        frame.style.setProperty('--personal-slider-gradient', `linear-gradient(180deg, transparent 0px, transparent ${height * .82}px, var(--motive-blue) ${height}px, var(--motive-blue) 100%)`);
+      } else {
+        frame.style.removeProperty('--personal-slider-gradient');
+      }
+      const scale = Math.max(bounds.width / photo.naturalWidth, height / photo.naturalHeight);
+      const width = photo.naturalWidth * scale;
+      const renderedHeight = photo.naturalHeight * scale;
+      const key = source.split('/').pop();
+      const [x, y] = isPersonalSlide && key === 'personal_home2.jpg'
+        ? [.85, .47]
+        : subjects[key] || [.75, .5];
+      const left = Math.max(bounds.width - width, Math.min(0, bounds.width / 2 - width * x))
+        + (!isPersonalSlide && key === 'condo.png' ? 80 : 0);
+      const top = Math.max(height - renderedHeight, Math.min(0, height / 2 - renderedHeight * y));
+      frame.style.setProperty('--personal-photo-height', `${height}px`);
+      frame.style.setProperty('--personal-photo-position', `${left}px ${top}px`);
+    };
+    photo.onload = update;
+    photo.src = source;
+    window.addEventListener('resize', update, { passive: true });
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(update);
+      observer.observe(frame);
+      observer.observe(paragraph);
+    }
+    document.fonts?.ready.then(update);
+  });
+})();
