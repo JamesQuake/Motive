@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeSharedFooter();
   initializeTelephoneCtas();
   initializeFloatingTelephone();
+  initializeMobileHeroCallCtas();
   initializeLocalRating();
   initializeHeroVideoFallback();
   initializeQuoteFlow();
@@ -17,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', (e) => {
         // Quote-flow openers are handled by initializeQuoteFlow() so desktop and mobile
         // use the same Select Insurance path without Bootstrap/data-API conflicts.
+        if (btn.classList.contains('mobile-hero-repurposed-cta') && window.matchMedia('(max-width: 767.98px)').matches) return;
         if (btn.matches('[data-quote-choice-opener]')) return;
         if (btn.getAttribute('data-bs-toggle') === 'modal') return;
         if (btn.getAttribute('href') === '#') e.preventDefault();
@@ -538,6 +540,7 @@ function initializeQuoteFlow() {
 
   document.querySelectorAll('[data-quote-choice-opener]').forEach(opener => {
     opener.addEventListener('click', e => {
+      if (opener.classList.contains('mobile-hero-repurposed-cta') && window.matchMedia('(max-width: 767.98px)').matches) return;
       e.preventDefault();
       e.stopImmediatePropagation();
       quoteModalEl.dataset.openingSurvey = '';
@@ -732,6 +735,148 @@ function initializeTelephoneCtas() {
     item.append(link);
     menu.append(item);
   }
+}
+
+function initializeMobileHeroCallCtas() {
+  if (document.body.classList.contains('box-truck-guide-body')) return;
+
+  const heroSelector = [
+    'section[class*="hero"]:not(.personal-hero-slider)',
+    'header[class*="hero"]',
+    '.personal-hero-slider > .personal-hero-slide',
+    '.hero-section',
+    '.modern-hero',
+    '.mc-hero',
+    '.loads-hero-grid'
+  ].join(', ');
+
+  document.querySelectorAll(heroSelector).forEach(hero => {
+    if (hero.querySelector('.mobile-hero-cta-group')) return;
+
+    const quoteCta = hero.querySelector('[data-quote-choice-opener]') ||
+      Array.from(hero.querySelectorAll('a, button')).find(button => {
+        const label = button.textContent.trim();
+        return /\bquote\b/i.test(label);
+      });
+    const actions = Array.from(hero.querySelectorAll(
+      'a.btn, button.btn, a[class*="cta"], button[class*="cta"], a[data-quote-choice-opener], button[data-quote-choice-opener]'
+    )).filter(action => !action.classList.contains('telephone-under-reviews'));
+    if (quoteCta && !actions.includes(quoteCta)) actions.push(quoteCta);
+
+    const nativeCall = Array.from(hero.querySelectorAll('a[href^="tel:"]')).find(link => {
+      const digits = (link.getAttribute('href') || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+      return digits === '8889430888';
+    });
+    const deferredCall = hero.querySelector('a.telephone-under-reviews');
+    let callAction = nativeCall || deferredCall;
+    if (nativeCall && !actions.includes(nativeCall)) actions.push(nativeCall);
+
+    const blueCall = Boolean(hero.closest('.modern-hero-orange, .category-hero-commercial, .hero-orange'));
+    let repurposedAction = null;
+    let pairAction = null;
+
+    if (deferredCall && !nativeCall && actions.length > 0) {
+      deferredCall.remove();
+      callAction = null;
+    }
+
+    if (!callAction && actions.length === 1) {
+      repurposedAction = actions[0];
+      callAction = repurposedAction;
+    } else if (!callAction && actions.length > 1) {
+      repurposedAction = quoteCta
+        ? actions.find(action => action !== quoteCta) || quoteCta
+        : actions[actions.length - 1];
+      callAction = repurposedAction;
+      pairAction = quoteCta && quoteCta !== callAction
+        ? quoteCta
+        : actions.find(action => action !== callAction) || null;
+    } else if (callAction && actions.length >= 2) {
+      pairAction = quoteCta && quoteCta !== callAction
+        ? quoteCta
+        : actions.find(action => action !== callAction) || null;
+    }
+
+    if (!callAction) {
+      callAction = createTelephoneLink(
+        'mobile-hero-call-cta mobile-only-hero-call btn-orange',
+        pairAction ? 'Click to Call' : '(888) 943-0888'
+      );
+      if (blueCall) callAction.classList.add('mobile-hero-call-blue');
+    }
+
+    const group = document.createElement('div');
+    group.className = 'mobile-hero-cta-group';
+
+    if (pairAction) {
+      group.classList.add('is-paired');
+      pairAction.classList.add('mobile-hero-pair-action');
+      pairAction.parentNode.insertBefore(group, pairAction);
+      group.append(pairAction);
+    } else if (callAction.parentNode) {
+      callAction.parentNode.insertBefore(group, callAction);
+    }
+
+    prepareMobileHeroCallAction(
+      callAction,
+      pairAction ? 'Click to Call' : '(888) 943-0888',
+      blueCall,
+      Boolean(repurposedAction)
+    );
+
+    group.append(callAction);
+
+    actions.forEach(action => {
+      if (action !== callAction && action !== pairAction) {
+        action.classList.add('mobile-hero-nonquote-action');
+      }
+    });
+
+    if (!pairAction && !group.parentNode) {
+      const heroContent = hero.querySelector(
+        '.hero-copy-panel, .category-hero-content, .mc-hero-grid > div:first-child, .loads-hero-copy, .detail-hero-content, .hero-content'
+      );
+      const heading = hero.querySelector('h1');
+      const target = heroContent || (heading && heading.parentElement) || hero;
+      target.append(group);
+    }
+  });
+}
+
+function prepareMobileHeroCallAction(action, label, blueCall, repurposed) {
+  const original = {
+    className: action.className,
+    href: action.getAttribute('href'),
+    html: action.innerHTML,
+    ariaLabel: action.getAttribute('aria-label')
+  };
+  const mobile = window.matchMedia('(max-width: 767.98px)');
+  const update = () => {
+    if (mobile.matches) {
+      action.classList.add('mobile-hero-call-cta', 'btn-orange');
+      action.classList.toggle('mobile-hero-call-blue', blueCall);
+      if (repurposed) action.classList.add('mobile-hero-repurposed-cta');
+      action.innerHTML = `${telephoneIcon}<span>${label}</span>`;
+      if (action.tagName === 'A') action.setAttribute('href', 'tel:+18889430888');
+      action.setAttribute('aria-label', 'Call Motive Insurance at (888) 943-0888');
+    } else {
+      action.className = original.className;
+      if (original.href === null) action.removeAttribute('href');
+      else action.setAttribute('href', original.href);
+      action.innerHTML = original.html;
+      if (original.ariaLabel === null) action.removeAttribute('aria-label');
+      else action.setAttribute('aria-label', original.ariaLabel);
+    }
+  };
+
+  action.addEventListener('click', event => {
+    if (action.tagName === 'BUTTON' && mobile.matches && action.classList.contains('mobile-hero-call-cta')) {
+      event.preventDefault();
+      window.location.href = 'tel:+18889430888';
+    }
+  });
+  update();
+  mobile.addEventListener('change', update);
 }
 
 function formatBusinessPhone(phone) {

@@ -29,6 +29,87 @@ body.quote-assets-page main a.btn.btn-find-agent[data-quote-choice-opener] {
   filter: none;
   transition: background .2s, transform .2s;
 }
+body.quote-assets-page main :is(
+  section[class*="hero"],
+  header[class*="hero"],
+  .personal-hero-slide,
+  .loads-hero-grid,
+  .quote-hero
+) :is(
+  a.btn,
+  button.btn,
+  a.mobile-hero-call-cta,
+  button.mobile-hero-call-cta,
+  a.mobile-hero-pair-action,
+  button.mobile-hero-pair-action
+) {
+  border-radius: 999px !important;
+}
+@media (max-width: 767.98px) {
+body.quote-assets-page main :is(
+  section[class*="hero"],
+  header[class*="hero"],
+  .personal-hero-slide,
+  .loads-hero-grid,
+  .quote-hero
+) h1 {
+  margin: 0 auto clamp(1.25rem, 2.5vw, 1.75rem) !important;
+  text-align: center !important;
+  text-wrap: balance;
+}
+body.quote-assets-page main :is(
+  section[class*="hero"],
+  header[class*="hero"],
+  .personal-hero-slide,
+  .loads-hero-grid,
+  .quote-hero
+) p {
+  width: 100%;
+  max-width: 48rem;
+  margin-top: 0 !important;
+  margin-right: auto !important;
+  margin-bottom: 0 !important;
+  margin-left: auto !important;
+  line-height: 1.65;
+  text-align: center !important;
+}
+body.quote-assets-page main :is(
+  section[class*="hero"],
+  header[class*="hero"],
+  .personal-hero-slide,
+  .loads-hero-grid,
+  .quote-hero
+) :is(.mc-actions, .quote-actions) {
+  align-items: center !important;
+  justify-content: center !important;
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem) !important;
+}
+body.quote-assets-page main .loads-hero-grid .loads-actions {
+  align-items: center !important;
+  justify-content: center !important;
+  margin-top: 0 !important;
+}
+body.quote-assets-page main :is(
+  section[class*="hero"],
+  header[class*="hero"],
+  .personal-hero-slide,
+  .loads-hero-grid,
+  .quote-hero
+) .mobile-hero-cta-group {
+  margin-right: auto !important;
+  margin-left: auto !important;
+}
+body.quote-assets-page main :is(
+  section[class*="hero"],
+  header[class*="hero"],
+  .personal-hero-slide,
+  .loads-hero-grid,
+  .quote-hero
+) :is(.hero-copy-panel, .quote-hero-copy, .loads-hero-copy) > a.btn.btn-find-agent[data-quote-choice-opener] {
+  display: flex;
+  margin: clamp(1.25rem, 2.5vw, 1.75rem) auto 0 !important;
+}
+}
 body.quote-assets-page main a.btn.btn-find-agent[data-quote-choice-opener]:is(:hover, :focus-visible, :active) {
   background: linear-gradient(145deg, #af2f11 0%, #a52e16 52%, #781f0a 100%);
   color: #fff;
