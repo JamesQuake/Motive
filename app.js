@@ -987,7 +987,7 @@ function initializeFloatingTelephone() {
 
 // Keep commercial heroes within the first screen, including both header rows.
 (() => {
-  if (!document.querySelector('.commercial-page, .personal-page, .personal-product-page')) return;
+  if (!document.querySelector('.commercial-page, .personal-page, .personal-product-page, .solutions-page')) return;
   const headers = [...document.querySelectorAll('body > .top-tabs-bar, body > .glass-nav')];
   const measureHeader = () => {
     const height = headers.reduce((total, header) => total + header.getBoundingClientRect().height, 0);
@@ -1004,8 +1004,10 @@ function initializeFloatingTelephone() {
 // Center the subject, rather than the blank left side of personal hero photos.
 (() => {
   const mobile = window.matchMedia('(max-width: 767.98px)');
-  const frames = [...document.querySelectorAll('.personal-product-page > .modern-hero, .personal-page .personal-hero-slide')];
+  const frames = [...document.querySelectorAll('.personal-product-page > .modern-hero, .solutions-page > .modern-hero, .personal-page .personal-hero-slide')];
   const subjects = {
+    'changes_policy.png': [.78, .5],
+    'webp1.webp': [.54, .65],
     'CAR.png': [.75, .55],
     'motorcycle.png': [.75, .5],
     'personal_home2.jpg': [.73, .47],
