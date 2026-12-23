@@ -5931,7 +5931,7 @@ body :is(a, button).btn.quote-size-standard {
 
 /* Personal mobile heroes share the commercial first-screen layout. */
 @media (max-width: 767.98px) {
-  :is(.personal-product-page, .solutions-page, .about-mobile-page) > .modern-hero,
+  :is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page) > .modern-hero,
   .personal-page > .personal-hero-slider {
     height: calc(100vh - var(--commercial-header-height, 116px));
     height: calc(100dvh - var(--commercial-header-height, 116px));
@@ -5956,28 +5956,28 @@ body :is(a, button).btn.quote-size-standard {
   .personal-page .personal-hero-slider .category-hero-overlay {
     background: linear-gradient(180deg, transparent 0%, transparent 46%, var(--motive-blue) 57%, var(--motive-blue) 100%) !important;
   }
-  :is(.personal-product-page, .solutions-page, .about-mobile-page) > .modern-hero .hero-bg-image {
+  :is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page) > .modern-hero .hero-bg-image {
     inset: 0;
     height: 100%;
     background-size: cover !important;
     background-repeat: no-repeat !important;
   }
-  :is(.personal-product-page, .solutions-page, .about-mobile-page) > .modern-hero .hero-gradient {
+  :is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page) > .modern-hero .hero-gradient {
     background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 48%, rgba(0,51,102,.9) 70%, var(--motive-blue) 88%) !important;
   }
-  :is(.personal-product-page, .solutions-page, .about-mobile-page) > .modern-hero .hero-container,
+  :is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page) > .modern-hero .hero-container,
   .personal-page .personal-hero-slider .category-hero-content {
     width: 100%;
     max-width: 100%;
     padding: 0 16px;
     margin-inline: auto;
   }
-  :is(.personal-product-page, .solutions-page, .about-mobile-page) > .modern-hero .hero-copy-panel {
+  :is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page) > .modern-hero .hero-copy-panel {
     width: 100%;
     max-width: 100%;
     text-align: center;
   }
-  :is(.personal-product-page, .solutions-page, .about-mobile-page) > .modern-hero .hero-copy-panel h1,
+  :is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page) > .modern-hero .hero-copy-panel h1,
   .personal-page .personal-hero-slider .category-hero-content h1 {
     max-width: 100% !important;
     margin: 0 auto 10px;
@@ -5989,7 +5989,7 @@ body :is(a, button).btn.quote-size-standard {
     text-wrap: balance;
     text-shadow: 0 2px 4px rgba(0,0,0,.35);
   }
-  :is(.personal-product-page, .solutions-page, .about-mobile-page) > .modern-hero .hero-copy-panel p,
+  :is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page) > .modern-hero .hero-copy-panel p,
   .personal-page .personal-hero-slider .category-hero-content p {
     max-width: min(500px, 94vw) !important;
     margin: 10px auto 0;
@@ -5999,15 +5999,15 @@ body :is(a, button).btn.quote-size-standard {
     text-align: center;
     text-shadow: 0 1px 3px rgba(0,0,0,.35);
   }
-  :is(:is(.personal-product-page, .solutions-page, .about-mobile-page), .personal-page) .mobile-hero-cta-group {
+  :is(:is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page), .personal-page) .mobile-hero-cta-group {
     width: 100%;
     justify-content: center;
     margin: 16px auto 0 !important;
   }
-  :is(:is(.personal-product-page, .solutions-page, .about-mobile-page), .personal-page) .mobile-hero-cta-group > .btn {
+  :is(:is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page), .personal-page) .mobile-hero-cta-group > .btn {
     margin-bottom: 0 !important;
   }
-  :is(:is(.personal-product-page, .solutions-page, .about-mobile-page), .personal-page) .mobile-hero-cta-group:not(.is-paired) > .mobile-hero-call-cta {
+  :is(:is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page), .personal-page) .mobile-hero-cta-group:not(.is-paired) > .mobile-hero-call-cta {
     flex: 0 1 280px !important;
     width: min(280px, 100%) !important;
     max-width: 280px !important;
@@ -6018,12 +6018,12 @@ body :is(a, button).btn.quote-size-standard {
   }
 }
 @media (max-width: 767.98px) and (max-height: 740px) {
-  :is(.personal-product-page, .solutions-page, .about-mobile-page) > .modern-hero .hero-copy-panel h1,
+  :is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page) > .modern-hero .hero-copy-panel h1,
   .personal-page .personal-hero-slider .category-hero-content h1 {
     font-size: clamp(1.2rem, 5.5vw, 1.8rem) !important;
     margin-bottom: 6px;
   }
-  :is(.personal-product-page, .solutions-page, .about-mobile-page) > .modern-hero .hero-copy-panel p,
+  :is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page) > .modern-hero .hero-copy-panel p,
   .personal-page .personal-hero-slider .category-hero-content p {
     font-size: .85rem;
     display: -webkit-box;
@@ -6037,26 +6037,26 @@ body :is(a, button).btn.quote-size-standard {
   .personal-page .personal-hero-slide:nth-child(2) .category-hero-image {
     background-position: var(--personal-photo-position, 100% center) !important;
   }
-  :is(.personal-product-page, .solutions-page, .about-mobile-page) > .personal-auto-hero .hero-bg-image {
+  :is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page) > .personal-auto-hero .hero-bg-image {
     background-size: cover !important;
     background-position: calc(100% + 100px) center !important;
   }
 }
 
 @media (max-width: 767.98px) {
-  :is(.personal-product-page, .solutions-page, .about-mobile-page) > .bundled-hero .hero-bg-image {
+  :is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page) > .bundled-hero .hero-bg-image {
     background-position: 62% calc(50% - 70px) !important;
   }
 }
 
 @media (max-width: 767.98px) {
-  :is(.personal-product-page, .solutions-page, .about-mobile-page) > .personal-motorcycle-hero .hero-bg-image {
+  :is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page) > .personal-motorcycle-hero .hero-bg-image {
     background-position: calc(78% - 70px) calc(50% - 70px) !important;
   }
 }
 
 @media (max-width: 767.98px) {
-  :is(.personal-product-page, .solutions-page, .about-mobile-page) > .personal-homeowners-hero .hero-bg-image {
+  :is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page) > .personal-homeowners-hero .hero-bg-image {
     background-position: calc(50% - 100px) calc(50% - 75px) !important;
   }
 }
@@ -6069,7 +6069,7 @@ body :is(a, button).btn.quote-size-standard {
 
 /* Personal photo framing: keep a large image through the paragraph area. */
 @media (max-width: 767.98px) {
-  :is(.personal-product-page, .solutions-page, .about-mobile-page) > .modern-hero .hero-bg-image,
+  :is(.personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page) > .modern-hero .hero-bg-image,
   .personal-page .personal-hero-slide .category-hero-image {
     inset: 0 0 auto !important;
     height: var(--personal-photo-height, 85%) !important;

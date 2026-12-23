@@ -987,7 +987,7 @@ function initializeFloatingTelephone() {
 
 // Keep commercial heroes within the first screen, including both header rows.
 (() => {
-  if (!document.querySelector('.commercial-page, .personal-page, .personal-product-page, .solutions-page, .about-mobile-page')) return;
+  if (!document.querySelector('.commercial-page, .personal-page, .personal-product-page, .solutions-page, .about-mobile-page, .article-mobile-page')) return;
   const headers = [...document.querySelectorAll('body > .top-tabs-bar, body > .glass-nav')];
   const measureHeader = () => {
     const height = headers.reduce((total, header) => total + header.getBoundingClientRect().height, 0);
@@ -1004,8 +1004,11 @@ function initializeFloatingTelephone() {
 // Center the subject, rather than the blank left side of personal hero photos.
 (() => {
   const mobile = window.matchMedia('(max-width: 767.98px)');
-  const frames = [...document.querySelectorAll('.personal-product-page > .modern-hero, .solutions-page > .modern-hero, .about-mobile-page > .modern-hero, .personal-page .personal-hero-slide')];
+  const frames = [...document.querySelectorAll('.personal-product-page > .modern-hero, .solutions-page > .modern-hero, .about-mobile-page > .modern-hero, .article-mobile-page > .modern-hero, .personal-page .personal-hero-slide')];
   const subjects = {
+    'commercial_bobtail.jpg': [.67, .53],
+    'fileclaim_hero.jpg': [.76, .5],
+    'blog_hero_amazon.jpg': [.71, .55],
     'about-us.png': [.79, .5],
     'hero-careers.png': [.72, .4],
     'person.jpg': [.41, .4],
@@ -1035,9 +1038,14 @@ function initializeFloatingTelephone() {
       const bounds = frame.getBoundingClientRect();
       const paragraphHeight = Math.min(bounds.height, Math.max(1, paragraph.getBoundingClientRect().bottom - bounds.top));
       const isPersonalSlide = frame.matches('.personal-page .personal-hero-slide');
+      const isArticleHero = frame.matches('.article-mobile-page > .modern-hero');
       // Tall phones must not zoom a landscape photo to fill their extra height.
       // Leave shorter screens at their existing paragraph-based image height.
-      const height = isPersonalSlide ? Math.min(paragraphHeight, bounds.width * 1.25) : paragraphHeight;
+      const height = isArticleHero ? Math.min(paragraphHeight, bounds.width * 1.25)
+        : isPersonalSlide ? Math.min(paragraphHeight, bounds.width * 1.25) : paragraphHeight;
+      if (isArticleHero) {
+        frame.style.setProperty('--article-photo-gradient', `linear-gradient(180deg, transparent 0px, transparent ${height * .82}px, var(--motive-blue) ${height}px, var(--motive-blue) 100%)`);
+      }
       if (isPersonalSlide && height < paragraphHeight) {
         frame.style.setProperty('--personal-slider-gradient', `linear-gradient(180deg, transparent 0px, transparent ${height * .82}px, var(--motive-blue) ${height}px, var(--motive-blue) 100%)`);
       } else {
