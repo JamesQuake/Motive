@@ -1,0 +1,76 @@
+/* Mobile hero spacing is shared by every public page. */
+@layer mobile-hero-spacing {
+  @media (max-width: 767.98px) {
+    :root {
+      --mobile-hero-bottom-space: calc(24px + env(safe-area-inset-bottom, 0px));
+      --mobile-hero-content-gap: 16px;
+    }
+
+    /* Layered important rules take precedence over older page-specific overrides. */
+    body :is(.hero-section, .modern-hero, .quote-hero, .mc-hero, .hh-hero, .detail-hero, .loads-hero) {
+      padding-bottom: var(--mobile-hero-bottom-space) !important;
+    }
+
+    /* A minimum height keeps the first-screen layout and allows long copy to fit. */
+    body .modern-hero {
+      height: auto !important;
+      min-height: calc(100dvh - var(--commercial-header-height, 116px)) !important;
+      max-height: none !important;
+      padding-top: 24px !important;
+    }
+
+    /* Stack slides in one grid cell so the tallest slide determines the space. */
+    body .personal-hero-slider {
+      display: grid !important;
+      height: auto !important;
+      min-height: calc(100dvh - var(--commercial-header-height, 116px)) !important;
+      max-height: none !important;
+      padding: 0 !important;
+      align-items: stretch !important;
+    }
+
+    body .personal-hero-slider > .personal-hero-slide {
+      position: relative !important;
+      inset: auto !important;
+      grid-area: 1 / 1 !important;
+      align-items: flex-end !important;
+      padding-top: 24px !important;
+      padding-bottom: var(--mobile-hero-bottom-space) !important;
+    }
+
+    body :is(.mc-hero, .hh-hero) > :is(.mc-hero-grid, .hh-hero-grid) {
+      height: auto !important;
+      min-height: calc(100dvh - var(--mc-header-height, 116px) - var(--mobile-hero-bottom-space)) !important;
+    }
+
+    body :is(.hero-copy-panel, .category-hero-content, .quote-hero-copy, .hh-hero-copy, .loads-hero-copy, .hotshot-hero-copy),
+    body .mc-hero-grid > div,
+    body .detail-hero > .container {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: var(--mobile-hero-content-gap) !important;
+    }
+
+    body :is(.modern-hero, .personal-hero-slide, .quote-hero, .mc-hero, .hh-hero, .detail-hero, .loads-hero) :is(h1, h2.hero-split-heading, p) {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    body :is(.modern-hero, .personal-hero-slide, .quote-hero, .mc-hero, .hh-hero, .detail-hero, .loads-hero) :is(.mobile-hero-cta-group, .mc-actions, .hh-actions, .quote-actions, .loads-actions) {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      gap: 12px !important;
+      justify-content: center !important;
+    }
+
+    body :is(.hero-copy-panel, .category-hero-content, .quote-hero-copy, .hh-hero-copy, .loads-hero-copy) > .btn,
+    body .mobile-hero-cta-group > .btn {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    body a.btn.telephone-floating {
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+}

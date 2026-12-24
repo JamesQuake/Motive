@@ -1,0 +1,96 @@
+/* Article-specific layout; typography, colors, navigation and buttons are shared. */
+.quote-skip { position: absolute; left: 16px; top: -100px; z-index: 1100; padding: 12px 20px; background: #fff; color: var(--mc-blue, #003366); }
+.quote-skip:focus { top: 8px; }
+/* Hero layout and mobile viewport sizing use the same shared components as towing. */
+/* Edge-to-edge desktop photography, with live copy over the image's white area. */
+@media (min-width: 768px) {
+  .expediting-guide .mc-hero { padding: 0; }
+  .expediting-guide .mc-hero-grid { position: relative; max-width: none; min-height: 480px; min-height: max(480px, 33.3vw); grid-template-columns: 1fr; gap: 0; padding: 40px clamp(24px, 4vw, 80px); }
+  .expediting-guide .mc-hero-grid > div { position: relative; z-index: 2; width: 44%; max-width: 680px; }
+  .expediting-guide .mc-hero .mc-media { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+  .expediting-guide .mc-hero .mc-media::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #fff 0%, rgba(255,255,255,.85) 28%, transparent 55%); }
+  .expediting-guide .mc-hero h1 { font-size: var(--hero-heading-size); }
+}
+@media (min-width: 992px) {
+  .expediting-guide .mc-hero-grid > div { margin-left: 15px; }
+}
+@media (max-width: 767.98px) {
+  .expediting-guide .mc-hero .mc-media img { object-position: 78% center; }
+}
+
+/* Use the actual medical-courier-insurance.css components loaded by this page.
+   Only article-specific adaptations are defined here. */
+.expediting-guide .expediting-inner.container {width:100%;max-width:1320px;margin-inline:auto;padding-inline:20px;box-sizing:border-box}
+.expediting-guide .expediting-opening {padding-block:48px}
+.expediting-guide .expediting-band {border:0;margin:0;max-width:100%;padding-inline:0}
+.expediting-guide .expediting-feature-copy {min-width:0}
+.expediting-guide .expediting-feature-copy > :last-child {margin-bottom:0}
+.expediting-guide .expediting-photo {margin:0;min-width:0}
+.expediting-guide .expediting-photo img {display:block;width:100%;height:auto;border-radius:18px}
+.expediting-guide .expediting-photo-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:32px}
+.expediting-guide .expediting-reverse .expediting-photo {order:-1}
+.expediting-guide .expediting-toc details {padding:20px 24px;border:1px solid #e0e4e7;border-radius:8px;background:var(--mc-surface)}
+.expediting-guide .expediting-toc summary {cursor:pointer;font-weight:700;color:var(--mc-blue)}
+.expediting-guide .expediting-toc ol {columns:2;column-gap:36px;margin:16px 0 0}
+.expediting-guide .expediting-toc li {break-inside:avoid;margin-bottom:8px}
+.expediting-guide .detail-editorial-meta {font-size:.85rem;color:#526477}
+.expediting-guide .expediting-steps {list-style:none;counter-reset:exp-step;padding:0;margin:24px 0}
+.expediting-guide .expediting-steps li {counter-increment:exp-step;border-top:3px solid var(--mc-blue)}
+.expediting-guide .expediting-steps li:nth-child(3n+2){border-top-color:var(--mc-bright)}
+.expediting-guide .expediting-steps li:nth-child(3n){border-top-color:var(--mc-orange)}
+.expediting-guide .expediting-steps li::before {content:counter(exp-step,decimal-leading-zero);display:block;color:var(--mc-orange);font-weight:800;font-size:.8rem;letter-spacing:.12em;margin-bottom:14px}
+.expediting-guide #how-to-start-an-expediting-business .expediting-feature {display:block}
+.expediting-guide #how-to-start-an-expediting-business .expediting-photo {max-width:760px;margin:32px auto 0}
+.expediting-guide .expediting-load-methods {margin-top:36px}
+.expediting-guide .expediting-load-methods .mc-card {min-width:0;border-top:2px solid var(--mc-blue)}
+.expediting-guide .expediting-list-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.expediting-guide .table-responsive {overflow-x:auto;margin-block:24px;border:1px solid #dbe4ed;border-radius:12px}
+.expediting-guide table {margin:0;width:100%;font-size:1rem}
+.expediting-guide th {background:var(--mc-blue);color:white}
+.expediting-guide :is(th,td) {padding:16px;vertical-align:top}
+.expediting-guide .expediting-wide-table {min-width:620px}
+.expediting-guide .mc-faq details {padding:20px 24px;border:1px solid #e0e4e7;border-radius:8px;margin-bottom:12px}
+.expediting-guide .mc-faq details[open] {background:var(--mc-surface);border-color:#a6c1d4}
+.expediting-guide .mc-faq summary::marker {color:var(--mc-bright)}
+.expediting-guide .mc-faq summary h3 {display:inline;font-size:1.04rem;margin:0}
+.expediting-guide .mc-final {text-align:left}
+.expediting-guide .mc-final .container > :is(h2,p,.mc-actions) {width:100%;max-width:800px;margin-inline:0}
+.expediting-guide .mc-final .mc-actions {justify-content:flex-start}
+.expediting-guide .mc-final .mc-callout {color:var(--mc-navy)}
+@media(min-width:768px){.expediting-guide .mc-hero-grid.container {max-width:none;padding-inline:clamp(24px,4vw,80px)}}
+@media(max-width:767.98px){
+.expediting-guide .expediting-opening {padding-block:32px}
+.expediting-guide .expediting-toc ol {columns:1}
+.expediting-guide .expediting-photo-pair,.expediting-guide .expediting-list-grid {grid-template-columns:1fr}
+.expediting-guide .expediting-reverse .expediting-photo {order:0}
+.expediting-guide .mc-hero h1 {font-size: var(--hero-heading-size)}
+}
+
+/* Full-bleed section surfaces; only inner content is constrained. */
+.expediting-guide .expediting-editorial {display:block;width:100%;max-width:none;margin:0;padding:0;border:0}
+.expediting-guide .expediting-band {width:100%;max-width:none;margin:0;padding-inline:0;border:0;border-radius:0;box-shadow:none}
+.expediting-guide .expediting-band.mc-band {background:var(--mc-surface);border:0}
+.expediting-guide .expediting-tint {background:linear-gradient(110deg,#fff 0%,#fff 35%,#f1f6fa 100%)}
+.expediting-guide .expediting-steps {gap:24px 36px}
+.expediting-guide .expediting-steps li {padding:16px 0;background:transparent;border-radius:0;box-shadow:none}
+.expediting-guide .expediting-load-methods {align-items:start;gap:40px 64px}
+.expediting-guide .expediting-load-methods > div {min-width:0;padding:0;background:none;border:0;box-shadow:none}
+.expediting-guide .expediting-load-methods h3 {color:var(--mc-blue)}
+.expediting-guide .mc-faq details {border:0;border-bottom:1px solid #dbe4ed;border-radius:0;padding:22px 0;margin:0}
+.expediting-guide .mc-faq details[open] {background:transparent}
+.expediting-guide .mc-final {background:var(--mc-surface);border:0;padding-inline:0}
+.expediting-guide .mc-final .container > :is(h2,p,.mc-actions) {max-width:800px;width:100%}
+@media(max-width:767.98px){.expediting-guide .expediting-inner.container {padding-inline:12px}.expediting-guide .expediting-load-methods {gap:24px}.expediting-guide .expediting-steps {gap:12px}}
+
+/* Restore original expediting orange CTA values, hero and final section only. */
+body.quote-assets-page main.expediting-guide :is(.expediting-hero, .mc-final) a.btn.btn-find-agent[data-quote-choice-opener] {
+  background: #cf401b !important;
+  border-color: #cf401b !important;
+  color: #fff !important;
+  box-shadow: 0 4px 0 #a83213 !important;
+}
+body.quote-assets-page main.expediting-guide :is(.expediting-hero, .mc-final) a.btn.btn-find-agent[data-quote-choice-opener]:is(:hover, :focus-visible, :active) {
+  background: #a83213 !important;
+  border-color: #a83213 !important;
+  color: #fff !important;
+}
