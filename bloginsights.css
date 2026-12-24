@@ -147,7 +147,11 @@
 .quote-hero .hero-gradient { position: absolute; inset: 0; background: linear-gradient(90deg, var(--motive-blue) 0%, rgba(0,51,102,.97) 25%, rgba(0,51,102,.75) 43%, rgba(0,51,102,.08) 65%, transparent 100%); }
 .quote-hero .hero-container { position: relative; z-index: 1; }
 .quote-hero-copy { max-width: 620px; color: white; }
+<<<<<<< HEAD
 .quote-page .quote-hero h1 { color: white; font-size: var(--hero-heading-size); line-height: 1.02; margin: 0 0 24px; letter-spacing: -.035em; }
+=======
+.quote-page .quote-hero h1 { color: white; font-size: clamp(3rem, 5.1vw, 5rem); line-height: 1.02; margin: 0 0 24px; letter-spacing: -.035em; }
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
 .quote-hero-copy p { font-size: 1.1rem; line-height: 1.7; max-width: 410px; color: white; }
 .quote-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 28px; }
 .quote-page .quote-button { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 54px; padding: 14px 26px; border-radius: 999px; background: linear-gradient(135deg,var(--motive-orange),#e64a1f); color: white; font-size: 1rem; font-weight: 750; text-decoration: none; box-shadow: 0 10px 24px rgba(255,85,46,.2); }
@@ -222,7 +226,11 @@
   .quote-hero .hero-gradient { display: none; }
   .quote-hero .hero-container { order: 1; padding-top: 32px; padding-bottom: 38px; }
   .quote-hero-copy { max-width: none; }
+<<<<<<< HEAD
   .quote-page .quote-hero h1 { font-size: var(--hero-heading-size); }
+=======
+  .quote-page .quote-hero h1 { font-size: clamp(2.45rem, 6.4vw, 3.6rem); }
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
   .quote-answer-grid { grid-template-columns: 1fr; gap: 12px; }
   .quote-section { padding: 36px 0; }
   .quote-prep-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -282,7 +290,11 @@
 .box-truck-loads .loads-hero { border-bottom: 1px solid var(--loads-line); background: #fff; overflow: hidden; }
 .box-truck-loads .loads-hero-grid { display: grid; grid-template-areas: "copy" "visual" "actions"; gap: 24px; padding-block: 42px 34px; }
 .box-truck-loads .loads-hero-copy { grid-area: copy; }
+<<<<<<< HEAD
 .box-truck-loads .loads-hero h1 { max-width: 810px; margin: 0; font-size: var(--hero-heading-size); line-height: 1.05; font-weight: 820; text-wrap: balance; }
+=======
+.box-truck-loads .loads-hero h1 { max-width: 810px; margin: 0; font-size: clamp(2.35rem, 8.9vw, 4.4rem); line-height: 1.05; font-weight: 820; text-wrap: balance; }
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
 .box-truck-loads .loads-hero h1 span { color: var(--loads-blue); }
 .box-truck-loads .loads-hero-lead { max-width: 760px; margin: 24px 0 0; color: var(--loads-muted); font-size: clamp(1rem, 2.3vw, 1.18rem); line-height: 1.65; }
 .box-truck-loads .loads-actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
@@ -454,7 +466,11 @@
   .box-truck-loads .loads-hero-grid { grid-template-columns: minmax(0,1.02fr) minmax(0,.98fr); grid-template-areas: "copy visual" "actions visual"; grid-template-rows: auto auto; align-content: center; align-items: start; column-gap: 42px; row-gap: 30px; min-height: 640px; }
   .box-truck-loads .loads-hero-copy { align-self: end; }
   .box-truck-loads .loads-actions { align-self: start; }
+<<<<<<< HEAD
   .box-truck-loads .loads-hero h1 { font-size: var(--hero-heading-size); }
+=======
+  .box-truck-loads .loads-hero h1 { font-size: clamp(2.8rem, 3.9vw, 4.4rem); }
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
   .box-truck-loads .loads-hero-visual { padding: 14px; }
   .box-truck-loads .loads-quick-grid { grid-template-columns: 1.2fr .8fr; gap: 60px; align-items: center; }
   .box-truck-loads .loads-split, .box-truck-loads .loads-image-split, .box-truck-loads .loads-faq { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 44px; align-items: center; }
@@ -475,7 +491,11 @@
 }
 @media (max-width: 767.98px) {
   .box-truck-loads .loads-hero-grid { grid-template-areas: "copy" "actions" "visual"; gap: 22px; padding-block: 36px 32px; }
+<<<<<<< HEAD
   .box-truck-loads .loads-hero h1 { max-width: 590px; font-size: var(--hero-heading-size); line-height: 1.02; letter-spacing: -.045em; }
+=======
+  .box-truck-loads .loads-hero h1 { max-width: 590px; font-size: clamp(2.05rem,9.2vw,2.65rem); line-height: 1.02; letter-spacing: -.045em; }
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
   .box-truck-loads .loads-hero-lead { margin-top: 18px; font-size: 1rem; line-height: 1.6; }
   .box-truck-loads .loads-hero-visual { padding: 8px; border-radius: 14px; }
   .box-truck-loads .loads-hero-visual img { aspect-ratio: 4 / 3; }
@@ -516,7 +536,11 @@
 .product-page.insight-page.costs-guide > .box-truck-hero .hero-bg-image{background-position:70% center}
 .product-page.insight-page.costs-guide > .box-truck-hero .hero-gradient{background:linear-gradient(90deg,#003366 0%,#003366 35%,rgba(0,51,102,.94) 44%,rgba(0,51,102,.45) 58%,rgba(0,51,102,.04) 76%)}
 .product-page.insight-page.costs-guide > .box-truck-hero .hero-copy-panel{width:50%;max-width:600px}
+<<<<<<< HEAD
 .product-page.insight-page.costs-guide > .box-truck-hero .hero-copy-panel h1.hero-split-heading{font-size: var(--hero-heading-size);line-height:1.02;max-width:100%;margin-bottom:28px}
+=======
+.product-page.insight-page.costs-guide > .box-truck-hero .hero-copy-panel h1.hero-split-heading{font-size:clamp(2.5rem,4vw,4rem);line-height:1.02;max-width:100%;margin-bottom:28px}
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
 .costs-guide .box-truck-hero .costs-example{padding:24px 0 0;margin:0;border:0;border-top:1px solid #ffffff40;border-radius:0;background:transparent}
 .costs-guide .box-truck-hero .costs-amount{font-size:3.5rem;margin-top:8px}
 .product-page.insight-page.costs-guide > .box-truck-hero .costs-example>p{font-size:.85rem;margin:0;color:#e1ebf5}
@@ -530,7 +554,11 @@
  .product-page.insight-page.costs-guide > .box-truck-hero .hero-bg-image{background-size:auto 420px;background-position:70% top;background-repeat:no-repeat}
  .product-page.insight-page.costs-guide > .box-truck-hero .hero-gradient{background:linear-gradient(180deg,rgba(0,51,102,0) 0,rgba(0,51,102,.12) 180px,#003366 380px)}
  .product-page.insight-page.costs-guide > .box-truck-hero .hero-copy-panel{width:100%;max-width:600px}
+<<<<<<< HEAD
  .product-page.insight-page.costs-guide > .box-truck-hero .hero-copy-panel h1.hero-split-heading{font-size: var(--hero-heading-size) !important}
+=======
+ .product-page.insight-page.costs-guide > .box-truck-hero .hero-copy-panel h1.hero-split-heading{font-size:clamp(2.3rem,8vw,3.5rem)!important}
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
 }
 .costs-section-photo img{display:block;width:100%;height:auto;border-radius:14px}
 .costs-section-photo figcaption{font-size:.88rem;line-height:1.6;color:#526476;margin-top:12px}
@@ -1119,7 +1147,11 @@
 .tow-truck-page .quote-hero { min-height: 580px; }
 .tow-truck-page .tow-hero-layout { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 48px; }
 .tow-truck-page .quote-hero-copy { min-width: 0; }
+<<<<<<< HEAD
 .tow-truck-page .quote-hero h1 { font-size: var(--hero-heading-size); }
+=======
+.tow-truck-page .quote-hero h1 { font-size: clamp(2.7rem, 4.4vw, 4.8rem); }
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
 .tow-truck-page .quote-hero-copy p { max-width: 55ch; }
 .tow-truck-page .quote-button { white-space: normal; text-align: center; background: #b93418; box-shadow: none; }
 .tow-truck-page .quote-button:hover { background: #9e2c14; }
@@ -1176,7 +1208,11 @@
   .tow-truck-page .tow-hero-layout { padding-block: 32px; }
 }
 @media (max-width: 575.98px) {
+<<<<<<< HEAD
   .tow-truck-page .quote-hero h1 { font-size: var(--hero-heading-size); }
+=======
+  .tow-truck-page .quote-hero h1 { font-size: clamp(2.3rem, 10vw, 3.3rem); }
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
   .tow-truck-page .tow-image-slot { padding: 24px; min-height: 180px; }
   .tow-truck-page .tow-review-checklist { grid-template-columns: 1fr; }
   .tow-truck-page .tow-tags { gap: 10px; }
@@ -1395,7 +1431,11 @@
   .expediting-guide .mc-hero-grid > div { position: relative; z-index: 2; width: 44%; max-width: 680px; }
   .expediting-guide .mc-hero .mc-media { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
   .expediting-guide .mc-hero .mc-media::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #fff 0%, rgba(255,255,255,.85) 28%, transparent 55%); }
+<<<<<<< HEAD
   .expediting-guide .mc-hero h1 { font-size: var(--hero-heading-size); }
+=======
+  .expediting-guide .mc-hero h1 { font-size: clamp(1.9rem, 3.3vw, 3.5rem); }
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
 }
 @media (min-width: 992px) {
   .expediting-guide .mc-hero-grid > div { margin-left: 15px; }
@@ -1443,7 +1483,11 @@
 .expediting-guide .expediting-opening {padding-block:32px}
 .expediting-guide .expediting-toc ol {columns:1}
 .expediting-guide .expediting-list-grid {grid-template-columns:1fr}
+<<<<<<< HEAD
 .expediting-guide .mc-hero h1 {font-size: var(--hero-heading-size)}
+=======
+.expediting-guide .mc-hero h1 {font-size:clamp(1.8rem,7vw,2.5rem)}
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
 }
 
 /* Full-bleed section surfaces; only inner content is constrained. */
@@ -1502,7 +1546,11 @@ body.quote-assets-page main.expediting-guide :is(.expediting-hero, .mc-final) a.
   text-align: left;
 }
 .hotshot-guide .mc-hero h1 {
+<<<<<<< HEAD
   font-size: var(--hero-heading-size);
+=======
+  font-size: clamp(2rem, 3.3vw, 3.25rem);
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
   line-height: 1.12;
   letter-spacing: -.045em;
   margin: 0 0 24px;
@@ -1782,7 +1830,11 @@ body.quote-assets-page main.expediting-guide.hotshot-guide a.btn.btn-find-agent.
   .hotshot-guide .hotshot-title-full { display: none; }
   .hotshot-guide .hotshot-title-mobile { display: inline; }
   .hotshot-guide .mc-hero h1 {
+<<<<<<< HEAD
     font-size: var(--hero-heading-size);
+=======
+    font-size: clamp(2.4rem, 10.8vw, 3.4rem);
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
     line-height: 1.02;
     margin: 0 0 10px;
     letter-spacing: -.04em;
@@ -1832,7 +1884,11 @@ body.quote-assets-page main.expediting-guide.hotshot-guide a.btn.btn-find-agent.
   .hotshot-guide .mc-faq details p { padding: 18px 24px; margin: 0; }
 }
 @media (max-width: 767.98px) and (max-height: 740px) {
+<<<<<<< HEAD
   .hotshot-guide .mc-hero h1 { font-size: var(--hero-heading-size); margin-bottom: 8px; }
+=======
+  .hotshot-guide .mc-hero h1 { font-size: clamp(2rem, 9.5vw, 2.65rem); margin-bottom: 8px; }
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
   .hotshot-guide .mc-hero-support { font-size: .9rem; }
 }
 
@@ -1859,7 +1915,11 @@ body.quote-assets-page :is(
   .product-page.insight-page.costs-guide > .box-truck-hero .hero-copy-panel h1.hero-split-heading,
   .transportation-overview-page .detail-hero h1
 ) {
+<<<<<<< HEAD
   font-size: var(--hero-heading-size) !important;
+=======
+  font-size: clamp(1.7rem, 9.5vw, 3.125rem) !important;
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
 }
 
 
@@ -1887,7 +1947,11 @@ body.quote-assets-page :is(
     text-align: center;
   }
   body .product-page.insight-page.article-mobile-page > .modern-hero .hero-copy-panel h1.hero-split-heading {
+<<<<<<< HEAD
     font-size: var(--hero-heading-size) !important;
+=======
+    font-size: clamp(1.75rem, 7.4vw, 2.25rem) !important;
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
     max-width: 100% !important;
     text-align: center;
     line-height: 1.06 !important;
@@ -1895,7 +1959,11 @@ body.quote-assets-page :is(
 }
 @media (max-width: 767.98px) and (max-height: 740px) {
   body .product-page.insight-page.article-mobile-page > .modern-hero .hero-copy-panel h1.hero-split-heading {
+<<<<<<< HEAD
     font-size: var(--hero-heading-size) !important;
+=======
+    font-size: clamp(1.2rem, 5.5vw, 1.8rem) !important;
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
   }
 }
 

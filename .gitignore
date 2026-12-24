@@ -1,0 +1,18 @@
+# Local audit reports, screenshots, and one-off verification scripts
+/audit/
+/audit-*/
+/legacy/audit/
+/legacy/audit-expediting/
+/legacy/debug.log
+/legacy/upload-*.zip
+/legacy/upload-manifest*.txt
+
+# File-manager thumbnails and operating-system metadata
+/.tmb/
+.DS_Store
+Thumbs.db
+
+# Local dependencies and temporary output
+node_modules/
+*.log
+/data/site-rating.json.*.tmp

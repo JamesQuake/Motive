@@ -39,7 +39,11 @@
 
 .product-page.commercial-page.specialty-transportation-page > .specialty-hero .hero-copy-panel h1.hero-split-heading {
   max-width: 100%;
+<<<<<<< HEAD
   font-size: var(--hero-heading-size);
+=======
+  font-size: clamp(2.5rem, 4.4vw, 4.25rem);
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
   line-height: 1.06;
   letter-spacing: -.035em;
   white-space: normal;
@@ -297,7 +301,11 @@
   .product-page.commercial-page.specialty-transportation-page > .specialty-hero .hero-copy-panel h1.hero-split-heading.specialty-long-heading {
     width: auto !important;
     max-width: 100% !important;
+<<<<<<< HEAD
     font-size: var(--hero-heading-size) !important;
+=======
+    font-size: clamp(1.7rem, 7.5vw, 3rem) !important;
+>>>>>>> cfca9f18a6d139350faf659eb18ccf5d7e336176
     line-height: 1.12 !important;
   }
 
